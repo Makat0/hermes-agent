@@ -5188,6 +5188,10 @@ class AIAgent:
             or "opencode.ai/zen/" in base
             or "bigmodel.cn" in base
             or "xiaomimimo.com" in base
+            # JD Cloud Anthropic proxy — uses dotted Claude model names
+            # (e.g. Claude-Sonnet-4.6-hq) and rejects the hyphenated
+            # form (claude-sonnet-4-6-hq) with "Account invalid".
+            or "modelservice.jdcloud.com" in base
             # Vertex AI OpenAI-compat endpoint — Gemini model ids keep dots
             # (e.g. google/gemini-3.5-flash); the hyphenated form is wrong.
             or "aiplatform.googleapis.com" in base
